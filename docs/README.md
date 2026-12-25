@@ -7,6 +7,7 @@
 | [Networking](NETWORKING.md) | From laptop forwarding to a phone-hosted private access plane |
 | [Media flow](MEDIA-FLOW.md) | Request/transfer/import/catalog/playback, safe deletion and storage incident |
 | [Operations](OPERATIONS.md) | Actual mobile screen, telemetry/UI architecture, updater and maintenance |
+| [Screenshot evidence](SCREENSHOT-EVIDENCE.md) | Redacted dashboard, application cards and service-state captures with timestamps and caveats |
 | [Recovery and testing](RECOVERY-AND-TESTING.md) | Measurements, evidence matrix, recovery instructions and release gates |
 
 Visuals: [architecture](architecture.svg), [network evolution](images/network-evolution.svg), [media flow](images/media-flow.svg), [update gates](images/update-policy.svg), [recovery chart](images/recovery-times.svg), [actual mobile sign-in capture](images/control-center-mobile-signin.png).

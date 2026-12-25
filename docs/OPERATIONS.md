@@ -2,7 +2,7 @@
 
 ![Original mobile browser QA capture of the Control Center sign-in screen. Blank fields, no private host labels; this is an unauthenticated screenshot, not proof of logged-in chart or media actions.](images/control-center-mobile-signin.png)
 
-*Actual 393 × 852 browser QA image, 25 Dec 2026, captured after a CSP-related button layout fix. No credentials or live household data are visible. Authenticated screenshot coverage was still incomplete.*
+*Actual 393 × 852 browser QA image, 25 Dec 2026, captured after a CSP-related button layout fix. No credentials or live household data are visible. Authenticated screenshot coverage was still incomplete at this earlier QA stage. See the [later redacted console captures](SCREENSHOT-EVIDENCE.md) for displayed dashboard and service states; they do not establish end-to-end authenticated actions.*
 
 The console was designed around Grafana/Cockpit/Uptime Kuma ideas: compact operations navigation, service status, time-range selector, recovery detail, historical charts and clear operator actions, implemented without importing a competing dashboard framework.
 
