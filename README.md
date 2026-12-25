@@ -2,7 +2,9 @@
 
 > A personal infrastructure engineering case study: repurposing an Android phone into a privately accessible Linux service host, with measured process recovery and a lightweight observability layer.
 
-[Portfolio](https://jxcks.dev/) · [Architecture](#architecture) · [Recovery measurements](#recovery-experiment) · [Limitations](#limitations-and-next-steps)
+[Portfolio case study](https://jxcks.dev/work/igris-cinema/) · [Build guide](docs/BUILD-GUIDE.md) · [Documentation](docs/README.md) · [Recovery measurements](#recovery-experiment) · [Limitations](#limitations-and-next-steps)
+
+**Status: v1.0.0-rc1 research documentation.** The core architecture and process recovery were demonstrated; physical reboot, laptop-off second-phone access, complete media workflow, and some authenticated UI tests remain open.
 
 ## Problem
 
@@ -24,6 +26,19 @@ This is a single-device home lab, not an enterprise production service. This rep
 
 The counts and measurements describe the documented December 2026 test snapshot, not an availability guarantee or ongoing service-level objective.
 
+## Reproduce the lab
+
+| Guide | What you will learn |
+|:--|:--|
+| [Build from a spare Android phone](docs/BUILD-GUIDE.md) | Termux, SSH, Tailscale, app setup, supervised reference service and validation |
+| [Stack and compatibility](docs/STACK.md) | Components, version evidence and upstream links |
+| [Private networking](docs/NETWORKING.md) | Why localhost tunnels and laptop DNS were replaced with phone-hosted access |
+| [Media workflow and data safety](docs/MEDIA-FLOW.md) | Authorized requests, imports, catalog verification, and safe storage handling |
+| [Control Center and maintenance](docs/OPERATIONS.md) | Actual mobile QA image, SQLite telemetry, UI, Smart Updates |
+| [Recovery runbook and evidence](docs/RECOVERY-AND-TESTING.md) | Experiments, remaining gates, troubleshooting and backup restoration |
+
+The guide supports a staged reference build using upstream applications. Custom private source, live network coordinates, media and credentials are intentionally not shipped. It is not a one-command replica.
+
 ## Architecture
 
 ![Conceptual architecture: authorized devices connect over a private Tailscale network to an Android Termux host, with a phone-hosted proxy, local services supervised by runit, Guardian monitoring, SQLite telemetry and optional laptop watchdog.](docs/architecture.svg)
@@ -33,7 +48,7 @@ The counts and measurements describe the documented December 2026 test snapshot,
 - **Service supervision:** runit supervises long-running processes. Guardian checks service health, records bounded historical telemetry in SQLite and supports recovery operations through a lightweight control panel.
 - **Optional management plane:** A separate Linux laptop hosts an external watchdog, optional SSH tunnels and browser automation. Ordinary phone-hosted media playback no longer requires a laptop tunnel; some auxiliary integrations still depend on the laptop.
 
-The nine interfaces were observed loading in a browser through the phone's private network. A login page confirms HTTP reachability, not authenticated functionality. Intentional architecture labels are generic; no private network coordinates are published.
+The deployment reports record nine private interfaces responding over the phone's private network without laptop SSH forwarding. Browser-visible login screens and HTTP reachability were verified in limited scope. A login page confirms HTTP reachability, not authenticated functionality. Intentional architecture labels are generic; no private network coordinates are published.
 
 ## Hardware and software
 
@@ -69,6 +84,8 @@ In controlled trials I terminated supervised processes with SIGTERM and timed re
 | Control Center | 1.52 s | 1 |
 | Bazarr | 21.74 s | 1 |
 
+![Recovery-chart visualization of the recorded service timings](docs/images/recovery-times.svg)
+
 **Median SSH recovery: 1.83 seconds.** The other rows are individual observations, not averages or percentiles. The external laptop watchdog restored a stopped SSH tunnel in **3.28 seconds after invocation**; its five-minute polling interval adds detection time before invocation.
 
 A successful process recovery does not demonstrate uninterrupted streaming, data integrity following every class of failure, or recovery from a device power cycle.
@@ -87,7 +104,11 @@ A successful process recovery does not demonstrate uninterrupted streaming, data
 
 Guardian gathers service health and records bounded historical observations in SQLite. The dashboard exposes health and recovery context for operators without requiring external frontend JavaScript dependencies; dashboard assets measured approximately 81.3 KB at the documented snapshot. The public repo omits operational logs and live metrics that could reveal the environment.
 
-The smart updater was exercised in **12 isolated tests**. Its maintenance policy is to inspect first, distinguish discovery and installation, defer when another package-manager process owns the lock, and confirm the running version/health following a change. Passing isolated tests is not proof of unattended real-world upgrades or successful automatic rollback. Backup and recovery engineering should include preserving configuration and telemetry, with restoration verified independently before claiming recoverability.
+The smart updater was exercised in **12 isolated tests**. Its maintenance policy is to inspect first, distinguish discovery and installation, defer when another package-manager process owns the lock, and confirm the running version/health following a change. Passing isolated tests is not proof of unattended real-world upgrades or successful automatic rollback. The later deployment record reports a 185 KiB private archive and extraction of 18 files into an isolated restore directory. This demonstrates limited archive/restore integrity, not a full device rebuild or tested unattended rollback.
+
+![Original mobile Control Center sign-in capture](docs/images/control-center-mobile-signin.png)
+
+Actual unauthenticated mobile QA capture (393 × 852); authenticated chart, media and administrative interactions require separate evidence.
 
 ## Lessons learned
 
@@ -103,6 +124,7 @@ The smart updater was exercised in **12 isolated tests**. Its maintenance policy
 - SIGTERM recovery does not establish Android cold-boot persistence. Verify first unlock, Wi-Fi reconnection and mobile data independently, including with the laptop off.
 - Browser reachability does not establish full end-to-end authenticated application coverage; add functional checks where authorized.
 - Some integrations still depend on the laptop. Test each independently before claiming complete autonomy.
-- Simulate upgrade failures, verify backups and perform restoration drills. No successful automatic rollback or recovery-from-device-loss claim is made.
+- Extend isolated archive restoration to a full replacement-device recovery drill; test scheduled unattended installation and rollback. No successful automatic rollback or recovery-from-device-loss claim is made.
+- A prior import incident was addressed and a later handoff records catalog/API and view configuration; verify fresh authenticated UI and recovered media playback including seeking. The complete authorized end-to-end workflow is not yet proven.
 
-The public project documents the architecture and bounded observations, not a deployable replica of the private system. All diagrams are conceptual and intentionally sanitized.
+The public project documents the architecture and bounded observations, not a deployable replica of the private system. Diagrams are conceptual and intentionally sanitized, the recovery chart is based on recorded values, and the mobile sign-in capture is an actual inspected QA artifact.
