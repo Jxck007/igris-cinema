@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" role="img" aria-labelledby="title desc">
+<title id="title">IGRIS Cinema: Android infrastructure and reliability architecture</title>
+<desc id="desc">Authorized clients connect privately over Tailscale and MagicDNS to a phone-hosted proxy. Local services run under runit supervision. Guardian observes readiness and writes bounded history to SQLite; the control panel displays telemetry. A separate optional laptop watchdog provides SSH tunnels or automation for auxiliary services. This is a conceptual diagram; no addresses or secrets are included.</desc>
+<defs>
+ <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#68c3e8"/></marker>
+ <marker id="b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#80d5a4"/></marker>
+ <marker id="c" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#c6b2f4"/></marker>
+ <style>
+ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#f2f6ff}
+ .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;letter-spacing:1.5px;fill:#96abc1}
+ .headline{font-size:30px;font-weight:730}
+ .heading{font-size:19px;font-weight:690}
+ .copy{font-size:15px;fill:#a9b8ca}
+ .label{font-size:13px;fill:#a9b8ca;letter-spacing:.4px}
+ .panel{fill:#141e2c;stroke:#35465c;stroke-width:1.5}
+ .access{fill:#172b3c;stroke:#68c3e8;stroke-width:1.4}
+ .health{fill:#19342c;stroke:#80d5a4;stroke-width:1.4}
+ .optional{fill:#241f35;stroke:#c6b2f4;stroke-width:1.5;stroke-dasharray:6 5}
+ .line{fill:none;stroke:#68c3e8;stroke-width:2;marker-end:url(#a)}
+ .hline{fill:none;stroke:#80d5a4;stroke-width:2;marker-end:url(#b)}
+ .oline{fill:none;stroke:#c6b2f4;stroke-width:2;stroke-dasharray:5 5;marker-end:url(#c)}
+ </style>
+</defs>
+<rect width="1200" height="738" rx="16" fill="#0c1420"/>
+<text x="36" y="38" class="mono">IGRIS CINEMA / SYSTEM ARCHITECTURE</text>
+<text x="36" y="77" class="headline">One phone. Private access. Measured recovery.</text>
+<text x="36" y="102" class="copy">Conceptual data paths, service supervision and observability</text>
+
+<!-- Access layer -->
+<rect x="36" y="128" width="238" height="82" rx="12" class="access"/>
+<text x="52" y="157" class="heading">Authorized clients</text>
+<text x="52" y="183" class="copy">Phone · browser · desktop</text>
+<rect x="320" y="128" width="390" height="82" rx="12" class="access"/>
+<text x="340" y="157" class="heading">Tailscale private network</text>
+<text x="340" y="183" class="copy">MagicDNS service discovery · private transport</text>
+<path d="M274 169 H310" class="line"/>
+<path d="M515 210 V250" class="line"/>
+
+<!-- Runtime boundary -->
+<rect x="36" y="236" width="840" height="429" rx="16" fill="#101c2a" stroke="#48617d" stroke-width="2"/>
+<text x="54" y="265" class="mono">ARM64 ANDROID HOST · TERMUX LINUX USERSPACE</text>
+<rect x="335" y="277" width="360" height="63" rx="10" class="access"/>
+<text x="352" y="303" class="heading">Phone-hosted proxy</text>
+<text x="352" y="324" class="copy">Selected private application entry points</text>
+<path d="M515 250 V277" class="line"/>
+
+<rect x="54" y="378" width="247" height="90" rx="10" class="health"/>
+<text x="72" y="407" class="heading">runit supervision</text>
+<text x="72" y="432" class="copy">Process lifecycle · restart</text>
+<text x="72" y="451" class="label">Local supervised services</text>
+<rect x="335" y="378" width="360" height="90" rx="10" class="panel"/>
+<text x="352" y="407" class="heading">Local service workloads</text>
+<text x="352" y="432" class="copy">Media, requests and control interfaces</text>
+<text x="352" y="451" class="label">Native application authentication retained</text>
+<path d="M515 340 V370" class="line"/>
+<path d="M301 420 H327" class="hline"/>
+
+<!-- Monitoring data path -->
+<rect x="54" y="530" width="247" height="91" rx="10" class="health"/>
+<text x="72" y="559" class="heading">Guardian</text>
+<text x="72" y="584" class="copy">Python health checks</text>
+<text x="72" y="603" class="label">Service-specific readiness</text>
+<rect x="335" y="530" width="229" height="91" rx="10" class="health"/>
+<text x="353" y="559" class="heading">SQLite</text>
+<text x="353" y="584" class="copy">Bounded telemetry history</text>
+<text x="353" y="603" class="label">Missing counters = null</text>
+<rect x="600" y="530" width="258" height="91" rx="10" class="panel"/>
+<text x="618" y="559" class="heading">Control panel</text>
+<text x="618" y="584" class="copy">Health and recovery context</text>
+<text x="618" y="603" class="label">Lightweight browser dashboard</text>
+<path d="M395 468 V492 H177 V522" class="hline"/>
+<text x="233" y="484" class="label">readiness probes</text>
+<path d="M301 575 H327" class="hline"/>
+<path d="M564 575 H592" class="hline"/>
+
+<!-- Optional management path -->
+<rect x="912" y="290" width="252" height="178" rx="12" class="optional"/>
+<text x="928" y="319" class="mono" fill="#c6b2f4">OPTIONAL MANAGEMENT</text>
+<text x="928" y="348" class="heading">Linux laptop</text>
+<text x="928" y="375" class="copy">External watchdog</text>
+<text x="928" y="398" class="copy">SSH tunnel recovery</text>
+<text x="928" y="421" class="copy">Browser automation</text>
+<text x="928" y="446" class="label">Some integrations depend on it</text>
+<path d="M912 385 H895 V318 H704" class="oline"/>
+<text x="908" y="267" class="copy">Not the ordinary web path</text>
+<rect x="912" y="507" width="252" height="114" rx="12" class="panel"/>
+<text x="928" y="536" class="heading">Measured snapshot</text>
+<text x="928" y="562" class="copy">11 monitored services</text>
+<text x="928" y="585" class="copy">9 private web interfaces</text>
+<text x="928" y="607" class="label">Access ≠ functional validation</text>
+
+<path d="M36 693 H73" stroke="#68c3e8" stroke-width="2"/>
+<text x="85" y="698" class="label">Private application access</text>
+<path d="M333 693 H370" stroke="#80d5a4" stroke-width="2"/>
+<text x="382" y="698" class="label">Local supervision / telemetry</text>
+<path d="M670 693 H707" stroke="#c6b2f4" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="719" y="698" class="label">Optional management</text>
+<text x="36" y="723" class="label">Sanitized conceptual view · no private hostnames, addresses, logs or device identifiers</text>
+</svg>
