@@ -102,13 +102,24 @@ A successful process recovery does not demonstrate uninterrupted streaming, data
 
 ## Observability and package maintenance
 
-Guardian gathers service health and records bounded historical observations in SQLite. The dashboard exposes health and recovery context for operators without requiring external frontend JavaScript dependencies; dashboard assets measured approximately 81.3 KB at the documented snapshot. The public repo omits operational logs and live metrics that could reveal the environment.
+Guardian gathers service health and records bounded historical observations in SQLite. The dashboard exposes health and recovery context for operators without requiring external frontend JavaScript dependencies; dashboard assets measured approximately 81.3 KB at the documented snapshot. The public repo omits private operational logs and live network coordinates; selected, redacted point-in-time screenshots are documented below.
 
 The smart updater was exercised in **12 isolated tests**. Its maintenance policy is to inspect first, distinguish discovery and installation, defer when another package-manager process owns the lock, and confirm the running version/health following a change. Passing isolated tests is not proof of unattended real-world upgrades or successful automatic rollback. The later deployment record reports a 185 KiB private archive and extraction of 18 files into an isolated restore directory. This demonstrates limited archive/restore integrity, not a full device rebuild or tested unattended rollback.
 
 ![Original mobile Control Center sign-in capture](docs/images/control-center-mobile-signin.png)
 
-Actual unauthenticated mobile QA capture (393 × 852); authenticated chart, media and administrative interactions require separate evidence.
+Actual unauthenticated mobile QA capture (393 × 852); later console views are documented below. Authenticated media playback and administrative interactions still require separate verification.
+
+## Console screenshots: actual captured evidence
+
+![Redacted BERU Console dashboard with availability, host uptime, active incidents, battery, memory and temperature charts. CPU load shows no historical samples yet.](docs/images/igris-cinema-dashboard-redacted.png)
+
+Dashboard UI shows **00:23:43 IST**: 11/11 supervised services at that instant, host uptime 6d 3h, zero active incidents, and 4,597 MiB used RAM. The CPU panel explicitly has no historical samples. These are captured indicators, not a long-term availability measurement.
+
+- [Applications grid (redacted)](docs/images/igris-cinema-applications-redacted.png) — application status labels and local/tunneled route view; no visible timestamp, not proof of authenticated application functionality.
+- [Service health table (redacted)](docs/images/igris-cinema-services-redacted.png) — last-checked UI time 00:25:45, one-hour window selected. qBittorrent is **UNAVAILABLE** with a displayed history metric of 87.39%. This failed state is intentionally preserved.
+
+[Full screenshot evidence and privacy-redaction notes](docs/SCREENSHOT-EVIDENCE.md). The screenshots show different views and observations, not a synchronized end-to-end test. Browser chrome, private network details, account identity and one internal route are redacted; all displayed status and telemetry pixels remain unchanged.
 
 ## Lessons learned
 
@@ -127,4 +138,4 @@ Actual unauthenticated mobile QA capture (393 × 852); authenticated chart, medi
 - Extend isolated archive restoration to a full replacement-device recovery drill; test scheduled unattended installation and rollback. No successful automatic rollback or recovery-from-device-loss claim is made.
 - A prior import incident was addressed and a later handoff records catalog/API and view configuration; verify fresh authenticated UI and recovered media playback including seeking. The complete authorized end-to-end workflow is not yet proven.
 
-The public project documents the architecture and bounded observations, not a deployable replica of the private system. Diagrams are conceptual and intentionally sanitized, the recovery chart is based on recorded values, and the mobile sign-in capture is an actual inspected QA artifact.
+The public project documents the architecture and bounded observations, not a deployable replica of the private system. Diagrams are conceptual and intentionally sanitized, the recovery chart is based on recorded values, and console screenshots are actual inspected, privacy-redacted captures.
