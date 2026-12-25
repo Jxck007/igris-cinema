@@ -81,7 +81,7 @@
 <text x="928" y="398" class="copy">SSH tunnel recovery</text>
 <text x="928" y="421" class="copy">Browser automation</text>
 <text x="928" y="446" class="label">Some integrations depend on it</text>
-<path d="M912 385 H895 V318 H704" class="oline"/>
+<path d="M912 385 H884" class="oline"/>
 <text x="908" y="267" class="copy">Not the ordinary web path</text>
 <rect x="912" y="507" width="252" height="114" rx="12" class="panel"/>
 <text x="928" y="536" class="heading">Measured snapshot</text>
